@@ -1446,6 +1446,7 @@
         var stylePanel = document.getElementById("style-panel");
         var drawPanel = document.getElementById("draw-panel");
         var exportBtn = document.getElementById("export-map-btn");
+        var exportPanel = document.getElementById("export-panel");
         var frameMargin = gridState.visible && gridFrame
             ? gridFrame.top.getBoundingClientRect().height
             : 0;
@@ -1499,9 +1500,9 @@
             drawPanel.style.left = edgeGap + "px";
             leftTop = drawPanel.getBoundingClientRect().bottom + 8;
         }
-        if (exportBtn) {
-            exportBtn.style.top = leftTop + "px";
-            exportBtn.style.left = edgeGap + "px";
+        if (exportPanel) {
+            exportPanel.style.top = leftTop + "px";
+            exportPanel.style.left = edgeGap + "px";
         }
     }
 
@@ -1546,6 +1547,8 @@
 
     // EXPORT PNG BUTTON (hides interactive controls including Style & Labels)
     var exportBtn = document.getElementById("export-map-btn");
+    var exportSize = document.getElementById("export-size");
+    var exportPanel = document.getElementById("export-panel");
     if (exportBtn) {
         exportBtn.addEventListener("click", function () {
             syncLegend();
@@ -1568,7 +1571,7 @@
                 staticTitle.style.display = "block";
             }
 
-            exportBtn.style.display = "none";
+            if (exportPanel) { exportPanel.style.display = "none"; }
             if (resetViewBtn) { resetViewBtn.style.display = "none"; }
             if (searchBox) { searchBox.style.display = "none"; }
             if (layerCtrl) { layerCtrl.style.display = "none"; }
@@ -1583,7 +1586,7 @@
             function restoreUI() {
                 if (staticTitle) { staticTitle.style.display = "none"; }
                 if (legendBox && legendWasCollapsed) { legendBox.classList.add("legend-collapsed"); }
-                exportBtn.style.display = "block";
+                if (exportPanel) { exportPanel.style.display = "block"; }
                 if (resetViewBtn) { resetViewBtn.style.display = "block"; }
                 if (searchBox) { searchBox.style.display = "block"; }
                 if (layerCtrl) { layerCtrl.style.display = "block"; }
@@ -1603,13 +1606,34 @@
             }
 
             html2canvas(document.body, { useCORS: true, allowTaint: true }).then(function (canvas) {
+                var dimensions = __EXPORT_PRESETS__;
+                var preset = exportSize ? exportSize.value : "screen";
+                var targetWidth = canvas.width;
+                var targetHeight = canvas.height;
+                if (dimensions[preset]) {
+                    targetWidth = dimensions[preset][0];
+                    targetHeight = dimensions[preset][1];
+                }
+
+                var outputCanvas = canvas;
+                if (targetWidth !== canvas.width || targetHeight !== canvas.height) {
+                    outputCanvas = document.createElement("canvas");
+                    outputCanvas.width = targetWidth;
+                    outputCanvas.height = targetHeight;
+                    var ctx = outputCanvas.getContext("2d");
+                    ctx.fillStyle = "#ffffff";
+                    ctx.fillRect(0, 0, targetWidth, targetHeight);
+                    ctx.drawImage(canvas, 0, 0, canvas.width, canvas.height,
+                                  0, 0, targetWidth, targetHeight);
+                }
+
                 var link = document.createElement("a");
                 var titleText = titleBanner && titleBanner.textContent.trim();
                 var safeName = titleText
                     ? titleText.toLowerCase().replace(/[^a-z0-9]+/g, "_") + "_map.png"
                     : "comaco_map_export.png";
                 link.download = safeName;
-                link.href = canvas.toDataURL("image/png");
+                link.href = outputCanvas.toDataURL("image/png");
                 link.click();
                 restoreUI();
             }).catch(function () {

@@ -14,6 +14,13 @@ ROAD_COLOUR, RIVER_COLOUR, BOUNDARY_COLOUR = "#D95F02", "#1F78B4", "#404040"
 SHOW_ROADS = False
 SHOW_RIVERS = False
 
+EXPORT_PRESETS = {
+    "a4-landscape": [3508, 2480],
+    "a4-portrait": [2480, 3508],
+    "square": [3000, 3000],
+    "full-hd": [1920, 1080],
+}
+
 DATA_FILES = {
     "zambia": "zambia_boundary",
     "protected": "protected_areas",

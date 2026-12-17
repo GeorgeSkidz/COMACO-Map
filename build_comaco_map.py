@@ -28,6 +28,7 @@ from config import (
     CHIEF_LINE,
     DATA_FILES,
     EXPORT_TITLE,
+    EXPORT_PRESETS,
     MAP_CENTER,
     MAP_ZOOM,
     PAGE_TITLE,
@@ -188,6 +189,7 @@ def build() -> None:
         "__CHIEF_LEGEND__": hex_to_rgba(CHIEF_FILL, 0.55),
         "__ROAD__": ROAD_COLOUR, "__RIVER__": RIVER_COLOUR, "__BOUNDARY__": BOUNDARY_COLOUR,
         "__SOURCES__": SOURCES, "__EXPORT_TITLE__": EXPORT_TITLE,
+        "__EXPORT_PRESETS__": json.dumps(EXPORT_PRESETS),
         "__CENTER__": json.dumps(MAP_CENTER), "__ZOOM__": str(MAP_ZOOM),
     }
 

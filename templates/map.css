@@ -360,7 +360,9 @@
     }
     .leaflet-touch .leaflet-bar a { width: 36px; height: 36px; line-height: 36px; }
     #reset-view-btn { width: 38px !important; height: 36px !important; }
-    #export-map-btn { padding: 8px 10px !important; font-size: 12px !important; }
+    #export-panel { min-width: 42px; }
+    #export-panel select { max-width: 145px; }
+    #export-map-btn { height: 36px !important; padding: 8px 10px !important; font-size: 12px !important; }
     .layers-toggle-head { padding: 9px 12px; font-size: 14px; }
     .leaflet-control-layers-list label { padding: 3px 0; font-size: 14px; }
     #style-panel-body { max-height: 35vh; width: 210px; }

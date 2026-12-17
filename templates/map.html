@@ -358,7 +358,7 @@ box-shadow: 0 1px 4px rgba(0,0,0,0.2);">
     <button type="button" id="draw-cancel">Cancel</button>
 </div>
 
-<button id="export-map-btn" title="Export current map view as PNG" aria-label="Export current map view as PNG image" style="
+<div id="export-panel" style="
 position: fixed;
 top: 320px;
 left: 10px;
@@ -366,11 +366,30 @@ z-index: 9999;
 background-color: white;
 border: 2px solid rgba(0,0,0,0.2);
 border-radius: 4px;
-padding: 6px 12px;
+padding: 6px;
 font-family: Arial, sans-serif;
-font-size: 13px;
-font-weight: bold;
-cursor: pointer;
 box-shadow: 0 1px 4px rgba(0,0,0,0.2);">
-&#11015; Export PNG
-</button>
+    <select id="export-size" aria-label="Export size" title="Export size" style="
+        height: 30px;
+        margin-right: 4px;
+        border: 1px solid #bbb;
+        border-radius: 3px;
+        background: white;
+        font-size: 12px;">
+        <option value="screen">Screen size</option>
+        <option value="a4-landscape">A4 landscape (300 dpi)</option>
+        <option value="a4-portrait">A4 portrait (300 dpi)</option>
+        <option value="square">Square (3000 × 3000)</option>
+        <option value="full-hd">Full HD (1920 × 1080)</option>
+    </select>
+    <button id="export-map-btn" title="Export current map view as PNG" aria-label="Export current map view as PNG image" style="
+    height: 30px;
+    border: 1px solid #bbb;
+    border-radius: 3px;
+    background: white;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;">
+    &#11015; Export PNG
+    </button>
+</div>
