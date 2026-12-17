@@ -1560,6 +1560,8 @@
             var stylePanel = document.getElementById("style-panel");
             var drawPanelEl = document.getElementById("draw-panel");
             var drawHudEl = document.getElementById("draw-hud");
+            var weatherBox = document.getElementById("wx-box");
+            var weatherDisplay = weatherBox ? weatherBox.style.display : "";
 
             var legendWasCollapsed = legendBox && legendBox.classList.contains("legend-collapsed");
             if (legendBox) { legendBox.classList.remove("legend-collapsed"); }
@@ -1577,11 +1579,13 @@
             if (layerCtrl) { layerCtrl.style.display = "none"; }
             if (zoomCtrl) { zoomCtrl.style.display = "none"; }
             var miniToggle = miniMapCtrl && miniMapCtrl.querySelector(".leaflet-control-minimap-toggle-display");
-            if (miniMapCtrl && activeKey === null) { miniMapCtrl.style.display = "none"; }
+            // Keep the locator inset in the export.  Hide only its interactive toggle.
+            if (miniMapCtrl) { miniMapCtrl.style.display = "block"; }
             if (miniToggle) { miniToggle.style.display = "none"; }
             if (stylePanel) { stylePanel.style.display = "none"; }
             if (drawPanelEl) { drawPanelEl.style.display = "none"; }
             if (drawHudEl) { drawHudEl.style.display = "none"; }
+            if (weatherBox) { weatherBox.style.display = "none"; }
 
             function restoreUI() {
                 if (staticTitle) { staticTitle.style.display = "none"; }
@@ -1596,6 +1600,7 @@
                 if (stylePanel) { stylePanel.style.display = "block"; }
                 if (drawPanelEl) { drawPanelEl.style.display = "block"; }
                 if (drawHudEl) { drawHudEl.style.display = drawing.active ? "flex" : "none"; }
+                if (weatherBox) { weatherBox.style.display = weatherDisplay; }
                 layoutControls();
             }
 
