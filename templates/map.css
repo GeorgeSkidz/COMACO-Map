@@ -296,6 +296,18 @@
     font-size: clamp(13px, calc(11px + 0.32vw), 19px) !important;
     padding: clamp(4px, 0.4vw, 7px) clamp(8px, 1vw, 18px) !important;
 }
+#map-static-title {
+    left: 150px !important;
+    right: 34px !important;
+    transform: none !important;
+    text-align: center;
+    white-space: normal !important;
+}
+#map-selection-title {
+    left: 150px !important;
+    right: 34px !important;
+    transform: none !important;
+}
 #style-panel, #draw-panel {
     font-size: var(--map-ui-font) !important;
     max-width: min(300px, calc(100vw - 2 * var(--grid-margin) - 20px));
@@ -327,13 +339,20 @@
     #search-input { font-size: 16px !important; padding: 9px 8px !important; }
     #search-results { max-height: 40vh !important; }
     #search-results > div { padding: 11px 10px !important; }
+    #map-static-title {
+        top: 150px !important;
+        left: 10px !important;
+        right: 10px !important;
+        transform: none !important;
+    }
 
     #north-arrow {
         width: 34px !important; height: 46px !important; font-size: 13px !important;
         padding-top: 4px !important;
     }
     #map-selection-title {
-        left: 54px !important; right: 56px !important;
+        top: 150px !important;
+        left: 10px !important; right: 10px !important;
         transform: none !important; white-space: normal !important;
         font-size: 14px !important; padding: 5px 10px !important; text-align: center;
     }
