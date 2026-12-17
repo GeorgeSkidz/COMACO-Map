@@ -1,0 +1,376 @@
+<div id="map-static-title" style="
+display: none;
+position: fixed;
+top: 12px;
+left: 50%;
+transform: translateX(-50%);
+z-index: 9998;
+background-color: rgba(255, 255, 255, 0.96);
+border: 2px solid #5A5A38;
+border-radius: 4px;
+padding: 6px 18px;
+font-family: Arial, sans-serif;
+font-size: 17px;
+font-weight: bold;
+color: #222;
+white-space: nowrap;"></div>
+
+<div id="north-arrow" role="img" aria-label="North arrow" style="
+position: fixed;
+top: 10px;
+right: 10px;
+width: 38px;
+height: 52px;
+z-index: 9999;
+background-color: white;
+border: 2px solid rgba(0,0,0,0.3);
+border-radius: 4px;
+text-align: center;
+font-family: Arial, sans-serif;
+font-weight: bold;
+font-size: 15px;
+line-height: 1.2;
+padding-top: 4px;
+box-shadow: 0 1px 4px rgba(0,0,0,0.2);">
+N<br>
+&#9650;
+</div>
+    
+<div id="map-selection-title" role="status" aria-live="polite" style="
+display: none;
+position: fixed;
+top: 56px;
+left: 50%;
+transform: translateX(-50%);
+z-index: 9998;
+background-color: rgba(255, 255, 255, 0.96);
+border: 2px solid #5A5A38;
+border-radius: 4px;
+padding: 6px 18px;
+font-family: Arial, sans-serif;
+font-size: 18px;
+font-weight: bold;
+color: #222;
+box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+white-space: nowrap;">
+</div>
+    
+<div id="selection-info-card" role="region" aria-label="Selected feature details" aria-live="polite" style="
+display: none;
+position: fixed;
+bottom: 245px;
+right: 20px;
+width: 240px;
+z-index: 9999;
+background-color: rgba(255, 255, 255, 0.96);
+border: 2px solid #5A5A38;
+border-radius: 4px;
+padding: 10px 12px;
+font-family: Arial, sans-serif;
+box-shadow: 0 2px 6px rgba(0,0,0,0.2);">
+</div>
+    
+<div id="map-metadata-footer" style="
+position: fixed;
+bottom: 10px;
+left: 50%;
+transform: translateX(-50%);
+z-index: 9998;
+background-color: rgba(255, 255, 255, 0.9);
+border: 1px solid #bbb;
+border-radius: 3px;
+padding: 4px 12px;
+font-family: Arial, sans-serif;
+font-size: 11px;
+color: #333;
+white-space: nowrap;">
+<b>Sources:</b> COMACO | DNPW Zambia | Esri | OpenStreetMap
+</div>
+    
+<style>
+.leaflet-control-attribution {
+    right: auto !important;
+    left: 4px !important;
+    bottom: 4px !important;
+    max-width: calc(100vw - 180px);
+    font-size: 10px;
+    background: rgba(255, 255, 255, 0.9) !important;
+}
+</style>
+
+<div id="map-legend" role="region" aria-label="Map legend" style="
+position: fixed;
+bottom: 20px;
+right: 20px;
+z-index: 9999;
+background-color: white;
+padding: 10px 12px;
+border: 2px solid grey;
+border-radius: 4px;
+font-family: Arial, sans-serif;
+font-size: 14px;">
+
+<b class="legend-head">Legend</b><br><br>
+
+<div class="legend-pa" style="margin-bottom:4px;">
+<span id="leg-swatch-park" style="
+display:inline-block;
+width:15px;
+height:15px;
+background:__PARK_FILL__;
+border:1px solid __PARK_LINE__;
+box-sizing:border-box;
+vertical-align:middle;
+margin-right:6px;"></span>
+State Protected Area / National Park
+</div>
+
+<div class="legend-pa" style="margin-bottom:4px;">
+<span id="leg-swatch-cca" style="
+display:inline-block;
+width:15px;
+height:15px;
+background:__CCA_FILL__;
+border:1px solid __CCA_LINE__;
+box-sizing:border-box;
+vertical-align:middle;
+margin-right:6px;"></span>
+Community Conservation Area
+</div>
+
+<div class="legend-ch" style="margin-bottom:4px;">
+<span id="leg-swatch-chief" style="
+display:inline-block;
+width:15px;
+height:15px;
+background:__CHIEF_LEGEND__;
+border:1px solid __CHIEF_LINE__;
+box-sizing:border-box;
+vertical-align:middle;
+margin-right:6px;"></span>
+Customary Chiefdom — COMACO operating area
+</div>
+
+<div class="legend-zb" style="margin-bottom:4px;">
+<span id="leg-swatch-zb" style="
+display:inline-block;
+width:15px;
+height:3px;
+background:__BOUNDARY__;
+vertical-align:middle;
+margin-right:6px;"></span>
+Zambia boundary
+</div>
+
+<div class="legend-roads" style="display:none; margin-bottom:4px;">
+<span id="leg-swatch-roads" style="
+display:inline-block;
+width:15px;
+height:3px;
+background:__ROAD__;
+vertical-align:middle;
+margin-right:6px;"></span>
+Roads
+</div>
+
+<div class="legend-rivers" style="display:none;">
+<span id="leg-swatch-rivers" style="
+display:inline-block;
+width:15px;
+height:3px;
+background:__RIVER__;
+vertical-align:middle;
+margin-right:6px;"></span>
+Rivers
+</div>
+
+</div>
+    
+<div id="search-container" style="
+position: fixed;
+top: 10px;
+left: 50%;
+transform: translateX(-50%);
+width: 340px;
+z-index: 9999;
+font-family: Arial, sans-serif;">
+
+    <div style="
+    display: flex;
+    background: white;
+    border: 2px solid grey;
+    border-radius: 4px;">
+
+        <input id="search-input" type="text" autocomplete="off"
+        placeholder="Search Protected Area or Customary Chiefdom..."
+        role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false" aria-label="Search National Park, CCA or Chiefdom"
+        style="
+        flex: 1;
+        border: none;
+        outline: none;
+        padding: 8px 10px;
+        font-size: 14px;
+        border-radius: 4px;">
+
+        <button id="search-clear" title="Clear selection" aria-label="Clear selection and search" style="
+        border: none;
+        background: white;
+        cursor: pointer;
+        font-size: 16px;
+        padding: 0 10px;
+        color: #666;">&#10005;</button>
+    </div>
+
+    <div id="search-results" role="listbox" aria-label="Search results" style="
+    display: none;
+    background: white;
+    border: 2px solid grey;
+    border-top: none;
+    max-height: 260px;
+    overflow-y: auto;"></div>
+</div>
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<button id="reset-view-btn" title="Reset map view to Zambia" aria-label="Reset map view to Zambia" style="
+position: fixed;
+top: 10px;
+left: 10px;
+width: 34px;
+height: 32px;
+z-index: 9999;
+background-color: white;
+border: 2px solid rgba(0,0,0,0.2);
+border-radius: 4px;
+font-size: 16px;
+line-height: 1;
+cursor: pointer;
+box-shadow: 0 1px 4px rgba(0,0,0,0.2);">
+&#8962;
+</button>
+
+<div id="style-panel">
+    <div id="style-panel-head">&#9656; Style &amp; Labels</div>
+    <div id="style-panel-body">
+        <div class="style-sec-title">Map Labels</div>
+        <label class="style-chk-row">
+            <input type="checkbox" id="toggle-lbl-pa" checked> Protected Area Labels
+        </label>
+        <label class="style-chk-row">
+            <input type="checkbox" id="toggle-lbl-ch" checked> Chiefdom Labels
+        </label>
+
+        <div class="style-sec-title">Grid</div>
+        <label class="style-chk-row">
+            <input type="checkbox" id="toggle-grid"> Show Latitude/Longitude Grid
+        </label>
+        <div class="style-row">
+            <label for="grid-spacing">Spacing</label>
+            <select id="grid-spacing">
+                <option value="0.2">0.2 degrees</option>
+                <option value="0.5">0.5 degrees</option>
+                <option value="1">1 degree</option>
+                <option value="2">2 degrees</option>
+                <option value="5" selected>5 degrees</option>
+            </select>
+        </div>
+        <div class="style-row">
+            <label>Grid Colour</label>
+            <input type="color" id="color-grid" value="#666666">
+            <input type="range" id="opacity-grid" min="0" max="1" step="0.05" value="0.55">
+        </div>
+
+        <div class="style-sec-title">Basemap</div>
+        <div class="style-row">
+            <label>Tint</label>
+            <input type="color" id="color-basemap" value="#ffffff">
+            <input type="range" id="opacity-basemap" min="0" max="1" step="0.05" value="1">
+        </div>
+
+        <div class="style-sec-title">Layer Colours &amp; Opacity</div>
+        <div class="style-row">
+            <label>National Park</label>
+            <input type="color" id="color-park" value="__PARK_FILL__">
+            <input type="range" id="opacity-park" min="0" max="1" step="0.05" value="0.8">
+        </div>
+        <div class="style-row">
+            <label>CCA</label>
+            <input type="color" id="color-cca" value="__CCA_FILL__">
+            <input type="range" id="opacity-cca" min="0" max="1" step="0.05" value="0.75">
+        </div>
+        <div class="style-row">
+            <label>Chiefdoms</label>
+            <input type="color" id="color-chief" value="__CHIEF_FILL__">
+            <input type="range" id="opacity-chief" min="0" max="1" step="0.05" value="0.45">
+        </div>
+        <div class="style-row">
+            <label>Boundary</label>
+            <input type="color" id="color-zb" value="__BOUNDARY__">
+            <input type="range" id="opacity-zb" min="0" max="1" step="0.05" value="1">
+        </div>
+        <div class="style-row">
+            <label>Roads</label>
+            <input type="color" id="color-roads" value="__ROAD__">
+            <input type="range" id="opacity-roads" min="0" max="1" step="0.05" value="0.55">
+        </div>
+        <div class="style-row">
+            <label>Rivers</label>
+            <input type="color" id="color-rivers" value="__RIVER__">
+            <input type="range" id="opacity-rivers" min="0" max="1" step="0.05" value="0.55">
+        </div>
+
+        <div class="style-sec-title">Accessibility</div>
+        <label class="style-chk-row">
+            <input type="checkbox" id="toggle-high-contrast"> High contrast mode
+        </label>
+
+        <button id="style-reset-btn" type="button">Reset Default Style</button>
+    </div>
+</div>
+
+<div id="draw-panel">
+    <div id="draw-panel-head">&#9656; Draw &amp; Measure</div>
+    <div id="draw-panel-body">
+        <div class="style-sec-title">Draw on the map</div>
+        <div class="draw-btn-row">
+            <button type="button" id="draw-btn-polygon" class="draw-tool-btn">Polygon</button>
+            <button type="button" id="draw-btn-line" class="draw-tool-btn">Line</button>
+        </div>
+        <div class="style-row">
+            <label>Colour</label>
+            <input type="color" id="draw-colour" value="#c2185b">
+        </div>
+        <div class="draw-note">Click the map to add points. Double-click, press Enter, or tap Finish to complete. Backspace undoes the last point.</div>
+
+        <div class="style-sec-title">Your drawings</div>
+        <div id="draw-list"></div>
+        <div class="draw-btn-row">
+            <button type="button" id="draw-export">Export GeoJSON</button>
+            <button type="button" id="draw-clear">Clear all</button>
+        </div>
+        <div id="draw-msg"></div>
+    </div>
+</div>
+
+<div id="draw-hud" role="status" aria-live="assertive" aria-label="Drawing instructions">
+    <span id="draw-hud-text"></span>
+    <button type="button" id="draw-undo">Undo</button>
+    <button type="button" id="draw-finish">Finish</button>
+    <button type="button" id="draw-cancel">Cancel</button>
+</div>
+
+<button id="export-map-btn" title="Export current map view as PNG" aria-label="Export current map view as PNG image" style="
+position: fixed;
+top: 320px;
+left: 10px;
+z-index: 9999;
+background-color: white;
+border: 2px solid rgba(0,0,0,0.2);
+border-radius: 4px;
+padding: 6px 12px;
+font-family: Arial, sans-serif;
+font-size: 13px;
+font-weight: bold;
+cursor: pointer;
+box-shadow: 0 1px 4px rgba(0,0,0,0.2);">
+&#11015; Export PNG
+</button>
